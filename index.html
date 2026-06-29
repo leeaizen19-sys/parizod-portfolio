@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tadjibaeva Parizod — AI/ML Professional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['DM Serif Display', 'serif'],
+            sans: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0D1117',
+            paper: '#F7F6F3',
+            slate: '#1C2333',
+            muted: '#6B7A99',
+            accent: '#4F6EF7',
+            'accent-light': '#EEF1FE',
+            korean: '#C0392B',
+            gold: '#C9A84C',
+          },
+          letterSpacing: {
+            widest2: '0.2em',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ─── Base ─────────────────────────────────────────── */
+    * { box-sizing: border-box; }
+    html { font-family: 'DM Sans', sans-serif; background: #F7F6F3; color: #0D1117; }
+
+    /* ─── Nav ──────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #navbar.scrolled {
+      background: rgba(247, 246, 243, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+
+    /* ─── Hero ─────────────────────────────────────────── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-grid .avatar-wrap { order: -1; display: flex; justify-content: center; }
+    }
+
+    /* ─── Avatar ───────────────────────────────────────── */
+    .avatar-ring {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4F6EF7 0%, #C9A84C 100%);
+      padding: 4px;
+      display: inline-block;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #E8E6E0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* ── To use your own photo, replace the <svg> inside .avatar-inner
+          with:  <img src="YOUR_IMAGE_PATH.jpg" alt="Parizod" style="width:100%;height:100%;object-fit:cover;" />
+       ─────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .avatar-ring { width: 200px; height: 200px; }
+    }
+
+    /* ─── Section label ────────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4F6EF7;
+      font-weight: 600;
+    }
+
+    /* ─── Cards ────────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(79, 110, 247, 0.12);
+    }
+
+    /* ─── Skill pill ───────────────────────────────────── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: #EEF1FE;
+      color: #4F6EF7;
+      border: 1px solid rgba(79, 110, 247, 0.2);
+    }
+
+    /* ─── Timeline ─────────────────────────────────────── */
+    .timeline-line {
+      position: absolute; left: 11px; top: 24px; bottom: 0;
+      width: 1px; background: rgba(79, 110, 247, 0.2);
+    }
+    .timeline-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #EEF1FE; border: 2px solid #4F6EF7;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── Korean badge ─────────────────────────────────── */
+    .korean-badge {
+      background: linear-gradient(135deg, #C0392B, #922B21);
+      color: white;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+    }
+
+    /* ─── Contact form ─────────────────────────────────── */
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #0D1117;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: #4F6EF7;
+      box-shadow: 0 0 0 3px rgba(79,110,247,0.15);
+    }
+    .form-input::placeholder { color: #9AA5BE; }
+
+    /* ─── Footer line ──────────────────────────────────── */
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+    }
+
+    /* ─── Gradient text ────────────────────────────────── */
+    .gradient-text {
+      background: linear-gradient(135deg, #4F6EF7 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Smooth reveal ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════ -->
+  <nav id="navbar" class="py-5 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="#hero" class="font-display text-lg text-ink tracking-tight">
+        P<span class="gradient-text">.</span>Tadjibaeva
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-sm font-medium text-muted hover:text-ink transition-colors">About</a>
+        <a href="#education" class="text-sm font-medium text-muted hover:text-ink transition-colors">Education</a>
+        <a href="#skills" class="text-sm font-medium text-muted hover:text-ink transition-colors">Skills</a>
+        <a href="#contact" class="text-sm font-medium text-white bg-accent hover:bg-blue-600 px-5 py-2 rounded-full transition-colors">Contact</a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="menu-btn" class="md:hidden text-ink" aria-label="Open menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 flex flex-col gap-4 px-2 pb-4">
+      <a href="#about" class="text-sm font-medium text-muted">About</a>
+      <a href="#education" class="text-sm font-medium text-muted">Education</a>
+      <a href="#skills" class="text-sm font-medium text-muted">Skills</a>
+      <a href="#contact" class="text-sm font-medium text-accent">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section id="hero" class="min-h-screen flex items-center pt-24 pb-16 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto w-full hero-grid">
+
+      <!-- Text side -->
+      <div>
+        <p class="section-label mb-4">AI / ML Professional</p>
+        <h1 class="font-display text-5xl md:text-6xl lg:text-7xl leading-tight text-ink mb-6">
+          Tadjibaeva<br/>
+          <span class="italic gradient-text">Parizod</span>
+        </h1>
+        <p class="text-muted text-lg leading-relaxed max-w-md mb-8">
+          Based in Tashkent, Uzbekistan. Building expertise in AI &amp; Machine Learning.
+          Bridging Korean &amp; Uzbek tech ecosystems with TOPIK II Level 5.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#about" class="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3 rounded-full text-sm font-medium hover:bg-slate transition-colors">
+            Learn more
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 border border-ink/20 text-ink px-6 py-3 rounded-full text-sm font-medium hover:border-accent hover:text-accent transition-colors">
+            Get in touch
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="flex flex-wrap gap-6 mt-10 pt-10 border-t border-black/8">
+          <div>
+            <p class="font-display text-3xl text-ink">TOPIK <span class="gradient-text">V</span></p>
+            <p class="text-xs text-muted mt-1">Korean Level 5</p>
+          </div>
+          <div class="w-px bg-black/10"></div>
+          <div>
+            <p class="font-display text-3xl text-ink gradient-text">IT Park</p>
+            <p class="text-xs text-muted mt-1">Grant Recipient</p>
+          </div>
+          <div class="w-px bg-black/10"></div>
+          <div>
+            <p class="font-display text-3xl text-ink">AI <span class="gradient-text">&amp;</span> ML</p>
+            <p class="text-xs text-muted mt-1">Current Focus</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar side -->
+      <div class="avatar-wrap flex justify-end">
+        <div>
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <!--
+                ══════════════════════════════════════
+                  PROFILE PHOTO — replace below SVG
+                  with your image, example:
+                  <img src="photo.jpg" alt="Parizod"
+                       style="width:100%;height:100%;object-fit:cover;" />
+                ══════════════════════════════════════
+              -->
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" width="140">
+                <circle cx="100" cy="75" r="38" fill="#C5BFBA"/>
+                <ellipse cx="100" cy="160" rx="58" ry="40" fill="#C5BFBA"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Location tag -->
+          <div class="mt-4 flex items-center gap-2 justify-center">
+            <svg width="14" height="14" fill="none" stroke="#6B7A99" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span class="text-xs text-muted">Tashkent, Uzbekistan</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════ -->
+  <section id="about" class="py-24 px-6 md:px-12 bg-ink text-paper">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label mb-4" style="color:#8B9FFA;">About Me</p>
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div class="reveal">
+          <h2 class="font-display text-4xl md:text-5xl leading-tight mb-6">
+            Where language<br/>meets <em>machine learning</em>
+          </h2>
+          <p class="text-gray-400 leading-relaxed text-base">
+            I'm Parizod — a curious and driven learner from Mirzo Ulugbek District, Tashkent,
+            born in 2008. My journey sits at the intersection of two passions: Korean language
+            and artificial intelligence.
+          </p>
+          <p class="text-gray-400 leading-relaxed text-base mt-4">
+            Holding a TOPIK II Level 5 certification, I'm fluent in Korean and deeply motivated
+            to become a bridge between Korean enterprises and the growing tech ecosystem
+            of Uzbekistan. Currently, I'm deepening my expertise in AI and Machine Learning
+            through a prestigious IT Park grant program.
+          </p>
+          <p class="text-gray-400 leading-relaxed text-base mt-4">
+            I bring diligence, a fast-learning mindset, and a genuine enthusiasm for the
+            possibilities that emerge when languages and algorithms work together.
+          </p>
+        </div>
+
+        <!-- Info cards -->
+        <div class="reveal grid grid-cols-1 gap-4" style="transition-delay: 0.15s">
+          <div class="bg-white/5 rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 mb-0.5">Full Name</p>
+              <p class="text-sm font-medium text-paper">타지바예바 파리조드 · Tadjibaeva Parizod</p>
+            </div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 mb-0.5">Date of Birth</p>
+              <p class="text-sm font-medium text-paper">July 19, 2008</p>
+            </div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 mb-0.5">Phone</p>
+              <p class="text-sm font-medium text-paper">+998 93 877 19 08</p>
+            </div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 mb-0.5">Email</p>
+              <p class="text-sm font-medium text-paper">leeaizen19@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       EDUCATION & TRAINING
+  ══════════════════════════════════════════ -->
+  <section id="education" class="py-24 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label mb-2">Background</p>
+      <h2 class="font-display text-4xl md:text-5xl text-ink mb-16">Education &amp; Training</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Timeline of education -->
+        <div class="reveal">
+          <h3 class="text-xs font-semibold text-muted uppercase tracking-widest mb-8">Academic Path</h3>
+          <div class="space-y-8">
+
+            <!-- Item 1 -->
+            <div class="flex gap-5 relative">
+              <div class="relative flex flex-col items-center">
+                <div class="timeline-dot">
+                  <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#4F6EF7"/></svg>
+                </div>
+                <div class="timeline-line"></div>
+              </div>
+              <div class="pb-8">
+                <p class="text-xs text-muted mb-1">Completed May 25, 2026</p>
+                <h4 class="font-semibold text-ink text-base mb-1">Tashkent Secondary School No. 35</h4>
+                <p class="text-sm text-muted">Secondary education — Tashkent, Uzbekistan</p>
+                <span class="inline-block mt-2 text-xs font-medium bg-green-50 text-green-700 px-3 py-1 rounded-full border border-green-100">Graduated ✓</span>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex gap-5 relative">
+              <div class="relative flex flex-col items-center">
+                <div class="timeline-dot" style="background:#EEF1FE; border-color: #4F6EF7;">
+                  <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="#4F6EF7"/></svg>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs text-muted mb-1">2026 — Present</p>
+                <h4 class="font-semibold text-ink text-base mb-1">AI &amp; Machine Learning Course</h4>
+                <p class="text-sm text-muted">IT Park Grant Program — Tashkent</p>
+                <span class="inline-block mt-2 text-xs font-medium bg-blue-50 text-accent px-3 py-1 rounded-full border border-accent/20">In Progress →</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Korean Certificate card -->
+        <div class="reveal" style="transition-delay: 0.15s">
+          <h3 class="text-xs font-semibold text-muted uppercase tracking-widest mb-8">Certification</h3>
+          <div class="korean-badge relative overflow-hidden">
+            <!-- Decorative circle -->
+            <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+            <div style="position:absolute;bottom:-20px;right:20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
+
+            <div class="relative z-10">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <p class="text-red-200 text-xs font-medium tracking-widest uppercase mb-1">Official Certificate</p>
+                  <h3 class="text-white font-display text-2xl">TOPIK II</h3>
+                  <p class="text-red-200 text-sm">Test of Proficiency in Korean</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-white font-display text-5xl leading-none">5</p>
+                  <p class="text-red-200 text-xs">Level</p>
+                </div>
+              </div>
+
+              <div class="border-t border-white/20 pt-4 mt-4 grid grid-cols-3 gap-4">
+                <div>
+                  <p class="text-red-200 text-xs mb-1">Score</p>
+                  <p class="text-white font-semibold text-sm">199 / 300</p>
+                </div>
+                <div>
+                  <p class="text-red-200 text-xs mb-1">Achieved</p>
+                  <p class="text-white font-semibold text-sm">Apr 12, 2026</p>
+                </div>
+                <div>
+                  <p class="text-red-200 text-xs mb-1">Valid Until</p>
+                  <p class="text-white font-semibold text-sm">May 2028</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- What Level 5 means -->
+          <div class="card mt-6">
+            <p class="text-xs text-muted uppercase tracking-widest font-semibold mb-3">What Level 5 means</p>
+            <p class="text-sm text-muted leading-relaxed">
+              TOPIK Level 5 demonstrates advanced proficiency — the ability to discuss complex topics,
+              understand nuanced expressions, and communicate fluently in professional contexts in Korean.
+              Only the top tier of candidates reach this level.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SKILLS & LANGUAGES
+  ══════════════════════════════════════════ -->
+  <section id="skills" class="py-24 px-6 md:px-12 bg-paper">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label mb-2">Capabilities</p>
+      <h2 class="font-display text-4xl md:text-5xl text-ink mb-16">Skills &amp; Languages</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Technical Skills -->
+        <div class="card reveal">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+            <svg width="20" height="20" fill="none" stroke="#4F6EF7" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-ink mb-4">Technical</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">Python</span>
+            <span class="pill">Machine Learning</span>
+            <span class="pill">Data Analysis</span>
+            <span class="pill">Pandas</span>
+            <span class="pill">Scikit-learn</span>
+            <span class="pill">Google Colab</span>
+            <span class="pill">GitHub</span>
+            <span class="pill">Neural Networks</span>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="card reveal" style="transition-delay:0.1s">
+          <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+            <svg width="20" height="20" fill="none" stroke="#C0392B" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-ink mb-4">Languages</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-sm font-medium text-ink">🇺🇿 Uzbek</span>
+                <span class="text-xs text-muted">Native</span>
+              </div>
+              <div class="h-1.5 bg-gray-100 rounded-full"><div class="h-full bg-accent rounded-full" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-sm font-medium text-ink">🇷🇺 Russian</span>
+                <span class="text-xs text-muted">Fluent</span>
+              </div>
+              <div class="h-1.5 bg-gray-100 rounded-full"><div class="h-full bg-accent rounded-full" style="width:88%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-sm font-medium text-ink">🇰🇷 Korean</span>
+                <span class="text-xs text-muted font-semibold text-red-600">TOPIK II · Level 5</span>
+              </div>
+              <div class="h-1.5 bg-gray-100 rounded-full"><div class="h-full rounded-full" style="width:82%;background:#C0392B"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <span class="text-sm font-medium text-ink">🇬🇧 English</span>
+                <span class="text-xs text-muted">Intermediate</span>
+              </div>
+              <div class="h-1.5 bg-gray-100 rounded-full"><div class="h-full bg-accent rounded-full" style="width:60%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="card reveal" style="transition-delay:0.2s">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center mb-5">
+            <svg width="20" height="20" fill="none" stroke="#8B5CF6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-ink mb-4">Professional Traits</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-paper">
+              <span class="text-lg">⚡</span>
+              <div>
+                <p class="text-sm font-medium text-ink">Fast Learner</p>
+                <p class="text-xs text-muted">Quickly adapts to new tools and concepts</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-paper">
+              <span class="text-lg">🎯</span>
+              <div>
+                <p class="text-sm font-medium text-ink">Detail-Oriented</p>
+                <p class="text-xs text-muted">Diligent and precise in all work</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-paper">
+              <span class="text-lg">🌐</span>
+              <div>
+                <p class="text-sm font-medium text-ink">Cross-Cultural</p>
+                <p class="text-xs text-muted">Bridging Korea and Uzbekistan tech</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-paper">
+              <span class="text-lg">💡</span>
+              <div>
+                <p class="text-sm font-medium text-ink">Initiative</p>
+                <p class="text-xs text-muted">Proactive and self-motivated learner</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+  <section id="contact" class="py-24 px-6 md:px-12 bg-ink text-paper">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+
+        <!-- Left: copy -->
+        <div class="reveal">
+          <p class="section-label mb-4" style="color:#8B9FFA;">Contact</p>
+          <h2 class="font-display text-4xl md:text-5xl leading-tight mb-6">
+            Let's work<br/>
+            <em>together</em>
+          </h2>
+          <p class="text-gray-400 leading-relaxed mb-10">
+            I'm open to internships, research collaborations, and opportunities
+            at the intersection of AI and Korean-Uzbek tech partnerships.
+            Send a message and I'll get back to you.
+          </p>
+
+          <div class="space-y-4">
+            <a href="mailto:leeaizen19@gmail.com" class="flex items-center gap-4 group">
+              <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                <svg width="16" height="16" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500">Email</p>
+                <p class="text-sm text-paper group-hover:text-accent transition-colors">leeaizen19@gmail.com</p>
+              </div>
+            </a>
+            <a href="tel:+998938771908" class="flex items-center gap-4 group">
+              <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                <svg width="16" height="16" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500">Phone</p>
+                <p class="text-sm text-paper group-hover:text-accent transition-colors">+998 93 877 19 08</p>
+              </div>
+            </a>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                <svg width="16" height="16" fill="none" stroke="#8B9FFA" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500">Location</p>
+                <p class="text-sm text-paper">Mirzo Ulugbek, Tashkent, Uzbekistan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="reveal" style="transition-delay:0.15s">
+          <div class="bg-white/5 rounded-2xl p-8">
+            <h3 class="font-semibold text-paper mb-6">Send a message</h3>
+            <form onsubmit="handleSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs text-gray-400 block mb-1.5">First name</label>
+                  <input type="text" placeholder="John" class="form-input" />
+                </div>
+                <div>
+                  <label class="text-xs text-gray-400 block mb-1.5">Last name</label>
+                  <input type="text" placeholder="Doe" class="form-input" />
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-gray-400 block mb-1.5">Email</label>
+                <input type="email" placeholder="you@company.com" class="form-input" />
+              </div>
+              <div>
+                <label class="text-xs text-gray-400 block mb-1.5">Subject</label>
+                <input type="text" placeholder="Collaboration / Internship / Other" class="form-input" />
+              </div>
+              <div>
+                <label class="text-xs text-gray-400 block mb-1.5">Message</label>
+                <textarea rows="4" placeholder="Tell me about the opportunity..." class="form-input resize-none"></textarea>
+              </div>
+              <button type="submit" id="submit-btn"
+                class="w-full bg-accent hover:bg-blue-600 text-white font-medium py-3 rounded-xl transition-colors text-sm">
+                Send message →
+              </button>
+              <p id="form-msg" class="text-center text-sm text-green-400 hidden">Message sent! I'll be in touch soon.</p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="py-8 px-6 md:px-12 bg-ink">
+    <div class="max-w-6xl mx-auto">
+      <div class="footer-divider mb-8" style="background:rgba(255,255,255,0.08)"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="font-display text-paper text-lg">P<span style="background:linear-gradient(135deg,#4F6EF7,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">.</span>Tadjibaeva</p>
+        <p class="text-xs text-gray-500 text-center">
+          © 2026 Tadjibaeva Parizod · Tashkent, Uzbekistan
+        </p>
+        <p class="text-xs text-gray-500">AI &amp; ML · 한국어 · 🇺🇿</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    // ── Navbar scroll effect ────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Mobile menu ─────────────────────────────────────
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ── Scroll reveal ────────────────────────────────────
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Contact form mockup ──────────────────────────────
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const msg = document.getElementById('form-msg');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Sent ✓';
+        btn.style.background = '#16a34a';
+        msg.classList.remove('hidden');
+        e.target.reset();
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
